@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-fe7efb02.js";
+            window.path_to_searchindex_js = "searchindex-882ee3de.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-04c515df.js"></script>
+        <script src="toc-a954e673.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -175,7 +175,116 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="chapter-1"><a class="header" href="#chapter-1">Chapter 1</a></h1>
+                        <h1 id="この資料について"><a class="header" href="#この資料について">この資料について</a></h1>
+<p>この資料は、各プログラミング言語の文法や特徴をまとめたものです。その言語について学ぶきっかけになれば幸いです。</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="rust"><a class="header" href="#rust">Rust</a></h1>
+<h2 id="特徴"><a class="header" href="#特徴">特徴</a></h2>
+<ul>
+<li>低レベルのプログラミングが可能</li>
+<li>高度な抽象化が可能</li>
+<li>抽象化のコストが低い</li>
+<li>スピードと安全性を両立</li>
+<li>所有権システムによるメモリ安全性</li>
+<li>GCなしでメモリ安全性を実現</li>
+<li>Cargoやrustupによるパッケージ管理やバージョン管理が容易</li>
+<li>エラーメッセージが親切(どこが間違っているか、どうすれば直せるか教えてくれる)</li>
+<li>ドキュメントが充実している</li>
+<li>マルチパラダイム</li>
+<li>テストが書きやすい</li>
+</ul>
+<h2 id="導入方法"><a class="header" href="#導入方法">導入方法</a></h2>
+<p><strong>Linux/macOS</strong></p>
+<pre><code class="language-bash">$ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
+</code></pre>
+<p>Cコンパイラが必要です。インストールしておいてください。
+例えばUbuntuなら</p>
+<pre><code class="language-bash">$ sudo apt install build-essential
+</code></pre>
+<p>macOSなら</p>
+<pre><code class="language-bash">$ xcode-select --install
+</code></pre>
+<p><strong>Windows</strong></p>
+<p>https://www.rust-lang.org/tools/install に行き、手順にしたがってインストール。Visual Studioが必要(エディタとしてではなく、C++のビルドツールとして)なので、どの
+ワークロード(workloads)をインストールするか聞かれたら</p>
+<ul>
+<li>「C++によるデスクトップ開発」(“Desktop Development with C++”)</li>
+<li>Windows 10または11のSDK</li>
+<li>英語の言語パック (English language pack) コンポーネント (お好みで他の任意の言語パックも)</li>
+</ul>
+<p>をインストールしてください。</p>
+<p><strong>インストールされたものの確認</strong></p>
+<p>rustc: Rustのコンパイラ(Rustのコードを機械語に翻訳するプログラム)</p>
+<pre><code class="language-bash">$ rustc --version
+rustc x.y.z (commit-hash)
+</code></pre>
+<p>rustup: Rustのバージョン管理ツール(Rustのバージョンを管理するプログラム)</p>
+<pre><code class="language-bash">$ rustup --version
+rustup x.y.z (commit-hash)
+</code></pre>
+<p>cargo: Rustのパッケージマネージャー(Rustのコードをビルドしたり、ライブラリを管理したりするプログラム)</p>
+<pre><code class="language-bash">$ cargo --version
+cargo x.y.z (commit-hash)
+</code></pre>
+<h2 id="hello-world"><a class="header" href="#hello-world">Hello World</a></h2>
+<pre><code class="language-bash">$ cargo new hello_world # hello_worldという名前のプロジェクトディレクトリが作成される
+</code></pre>
+<pre><code>hello_world/
+├── Cargo.toml
+└── src
+    └── main.rs
+</code></pre>
+<p><code>main.rs</code>の中身は以下のようになっているはずです。</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    println!("Hello, world!");
+}</code></pre>
+<p>これをビルドするには</p>
+<pre><code class="language-bash"># デバッグビルド
+$ cargo build 
+# リリースビルド
+$ cargo build --release
+</code></pre>
+<p>実行するには</p>
+<pre><code class="language-bash"># デバッグビルド
+$ ./target/debug/hello_world
+# リリースビルド
+$ ./target/release/hello_world
+</code></pre>
+<p>ビルドと実行を同時に行うには</p>
+<pre><code class="language-bash">$ cargo run
+</code></pre>
+<p>Cargo.tomlはCargoの設定フォーマットです。依存ライブラリの管理や、ビルド設定などを記述します。</p>
+<h2 id="基本的な文法"><a class="header" href="#基本的な文法">基本的な文法</a></h2>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>
+<span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="go"><a href="#go" class="header">Go</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="zig"><a href="#zig" class="header">Zig</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="c"><a href="#c" class="header">C++</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="c-1"><a href="#c-1" class="header">C</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="python"><a href="#python" class="header">Python</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="haskell"><a href="#haskell" class="header">Haskell</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="c-2"><a href="#c-2" class="header">C#</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="java"><a href="#java" class="header">Java</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="kotlin"><a href="#kotlin" class="header">Kotlin</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="swift"><a href="#swift" class="header">Swift</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="typescript"><a href="#typescript" class="header">TypeScript</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="javascript"><a href="#javascript" class="header">JavaScript</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="llvm-ir"><a href="#llvm-ir" class="header">LLVM IR</a></h1>
 
                     </main>
 
